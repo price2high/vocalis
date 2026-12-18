@@ -18,16 +18,16 @@
                         studioBorder: 'var(--studio-border)',
                         amberGold: '#f59e0b',
                         amberGlow: '#fbbf24',
-                        cadenceTeal: '#06b6d4',
-                        cadenceRose: '#f43f5e',
+                        cadenceTeal: '#cf8a4b',
+                        cadenceRose: '#e23a2e',
                         cadenceEmerald: '#10b981',
                         brassText: 'var(--brass-text)',
                         brassMuted: 'var(--brass-muted)'
                     },
                     fontFamily: {
-                        orator: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
+                        orator: ['Playfair Display', 'Didot', 'Bodoni MT', 'Georgia', 'serif'],
                         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                        sans: ['Libre Franklin', 'Inter', 'sans-serif']
                     }
                 }
             }
@@ -38,48 +38,52 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --studio-bg: #090b10;
-            --studio-panel: #11151f;
-            --studio-card: #171d2b;
-            --studio-border: #232c3d;
-            --brass-text: #f3efe6;
-            --brass-muted: #9aa3b5;
+            --studio-bg: #0d0b08;
+            --studio-panel: #16120d;
+            --studio-card: #1f1a12;
+            --studio-border: #3b2f1e;
+            --brass-text: #f6efdd;
+            --brass-muted: #ab9c7a;
         }
 
         html:not(.dark) {
-            --studio-bg: #f8fafc;
-            --studio-panel: #ffffff;
-            --studio-card: #f1f5f9;
-            --studio-border: #e2e8f0;
-            --brass-text: #0f172a;
-            --brass-muted: #64748b;
+            --studio-bg: #f3ead6;
+            --studio-panel: #faf4e4;
+            --studio-card: #efe4c9;
+            --studio-border: #d9c9a3;
+            --brass-text: #241b0e;
+            --brass-muted: #7d6c4c;
         }
 
         body {
             background-color: var(--studio-bg);
             color: var(--brass-text);
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Libre Franklin', sans-serif;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         html.dark body {
-            background-image: 
-                radial-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 0),
-                radial-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 0);
-            background-size: 32px 32px, 64px 64px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22384%22%20height%3D%2272%22%20viewBox%3D%220%200%20384%2072%22%3E%3Cg%20fill%3D%22%23f59e0b%22%20fill-opacity%3D%220.055%22%3E%3Crect%20x%3D%222%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2223%22%20width%3D%225%22%20height%3D%2226%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2214%22%20width%3D%225%22%20height%3D%2244%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%226%22%20width%3D%225%22%20height%3D%2260%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%2219%22%20width%3D%225%22%20height%3D%2234%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%222%22%20width%3D%225%22%20height%3D%2268%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%2248%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2286%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2220%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%228%22%20width%3D%225%22%20height%3D%2256%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2222%22%20width%3D%225%22%20height%3D%2228%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2264%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22134%22%20y%3D%2217%22%20width%3D%225%22%20height%3D%2238%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22146%22%20y%3D%2229%22%20width%3D%225%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22158%22%20y%3D%2213%22%20width%3D%225%22%20height%3D%2246%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22170%22%20y%3D%225%22%20width%3D%225%22%20height%3D%2262%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22182%22%20y%3D%2224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22194%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%2252%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22206%22%20y%3D%2219%22%20width%3D%225%22%20height%3D%2234%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22218%22%20y%3D%221%22%20width%3D%225%22%20height%3D%2270%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22230%22%20y%3D%2221%22%20width%3D%225%22%20height%3D%2230%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22242%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22254%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%2242%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22266%22%20y%3D%227%22%20width%3D%225%22%20height%3D%2258%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22278%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%2222%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%2250%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22302%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%2236%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22314%22%20y%3D%223%22%20width%3D%225%22%20height%3D%2266%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22326%22%20y%3D%2227%22%20width%3D%225%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22338%22%20y%3D%229%22%20width%3D%225%22%20height%3D%2254%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22350%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%2232%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22362%22%20y%3D%2214%22%20width%3D%225%22%20height%3D%2244%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22374%22%20y%3D%2224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+                repeating-linear-gradient(0deg, rgba(246, 239, 221, 0.028) 0 1px, transparent 1px 34px);
+            background-size: 384px 72px, 100% 34px;
+            background-repeat: repeat-x, repeat;
+            background-position: top center, top left;
         }
 
         html:not(.dark) body {
-            background-image: 
-                radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 0),
-                radial-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 0);
-            background-size: 32px 32px, 64px 64px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22384%22%20height%3D%2272%22%20viewBox%3D%220%200%20384%2072%22%3E%3Cg%20fill%3D%22%237c5a10%22%20fill-opacity%3D%220.08%22%3E%3Crect%20x%3D%222%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2223%22%20width%3D%225%22%20height%3D%2226%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2214%22%20width%3D%225%22%20height%3D%2244%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%226%22%20width%3D%225%22%20height%3D%2260%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%2219%22%20width%3D%225%22%20height%3D%2234%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%222%22%20width%3D%225%22%20height%3D%2268%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2212%22%20width%3D%225%22%20height%3D%2248%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2286%22%20y%3D%2226%22%20width%3D%225%22%20height%3D%2220%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2298%22%20y%3D%228%22%20width%3D%225%22%20height%3D%2256%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2222%22%20width%3D%225%22%20height%3D%2228%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22122%22%20y%3D%224%22%20width%3D%225%22%20height%3D%2264%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22134%22%20y%3D%2217%22%20width%3D%225%22%20height%3D%2238%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22146%22%20y%3D%2229%22%20width%3D%225%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22158%22%20y%3D%2213%22%20width%3D%225%22%20height%3D%2246%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22170%22%20y%3D%225%22%20width%3D%225%22%20height%3D%2262%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22182%22%20y%3D%2224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22194%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%2252%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22206%22%20y%3D%2219%22%20width%3D%225%22%20height%3D%2234%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22218%22%20y%3D%221%22%20width%3D%225%22%20height%3D%2270%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22230%22%20y%3D%2221%22%20width%3D%225%22%20height%3D%2230%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22242%22%20y%3D%2230%22%20width%3D%225%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22254%22%20y%3D%2215%22%20width%3D%225%22%20height%3D%2242%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22266%22%20y%3D%227%22%20width%3D%225%22%20height%3D%2258%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22278%22%20y%3D%2225%22%20width%3D%225%22%20height%3D%2222%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%2250%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22302%22%20y%3D%2218%22%20width%3D%225%22%20height%3D%2236%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22314%22%20y%3D%223%22%20width%3D%225%22%20height%3D%2266%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22326%22%20y%3D%2227%22%20width%3D%225%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22338%22%20y%3D%229%22%20width%3D%225%22%20height%3D%2254%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22350%22%20y%3D%2220%22%20width%3D%225%22%20height%3D%2232%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22362%22%20y%3D%2214%22%20width%3D%225%22%20height%3D%2244%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22374%22%20y%3D%2224%22%20width%3D%225%22%20height%3D%2224%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+                repeating-linear-gradient(0deg, rgba(36, 27, 14, 0.04) 0 1px, transparent 1px 34px);
+            background-size: 384px 72px, 100% 34px;
+            background-repeat: repeat-x, repeat;
+            background-position: top center, top left;
         }
 
-        .font-orator { font-family: 'Cinzel', serif; }
+        .font-orator { font-family: 'Playfair Display', 'Didot', Georgia, serif; }
         .font-monograph { font-family: 'Newsreader', serif; }
         .font-cadence { font-family: 'JetBrains Mono', monospace; }
 
@@ -97,9 +101,9 @@
             text-underline-offset: 4px;
         }
         .cadence-pause {
-            background-color: rgba(6, 182, 212, 0.15);
-            border: 1px dashed #06b6d4;
-            color: #0891b2;
+            background-color: rgba(207, 138, 75, 0.14);
+            border: 1px dashed #cf8a4b;
+            color: #9a6527;
             padding: 1px 6px;
             border-radius: 4px;
             font-family: 'JetBrains Mono', monospace;
@@ -107,10 +111,10 @@
             margin: 0 4px;
         }
         html.dark .cadence-pause {
-            color: #22d3ee;
+            color: #e6b47c;
         }
         .cadence-crescendo {
-            background: linear-gradient(90deg, #f59e0b, #f43f5e);
+            background: linear-gradient(90deg, #f59e0b, #e23a2e);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-weight: 800;
@@ -137,9 +141,9 @@
             animation: recordGlow 1.8s infinite;
         }
         @keyframes recordGlow {
-            0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6); }
-            70% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(226, 58, 46, 0.6); }
+            70% { box-shadow: 0 0 0 14px rgba(226, 58, 46, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(226, 58, 46, 0); }
         }
 
         .pacer-pulse {
@@ -148,6 +152,32 @@
         @keyframes metronomeBeat {
             from { transform: scale(1); opacity: 0.5; }
             to { transform: scale(1.15); opacity: 1; }
+        }
+    </style>
+    <style>
+        /* === Vocalis restyle: vintage broadcast / recording-studio overrides === */
+        body > header.sticky {
+            border-bottom: 3px double var(--studio-border);
+        }
+        body > header.sticky::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, rgba(245, 158, 11, 0.4) 0 2px, transparent 2px 16px);
+            pointer-events: none;
+        }
+        html.dark .font-orator {
+            text-shadow: 0 0 26px rgba(245, 158, 11, 0.13);
+        }
+        #waveform-canvas {
+            box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.10), inset 0 0 34px rgba(0, 0, 0, 0.55);
+        }
+        :focus-visible {
+            outline: 2px solid rgba(245, 158, 11, 0.55);
+            outline-offset: 2px;
         }
     </style>
 </head>
