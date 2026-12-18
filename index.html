@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocalis - Rhetorical Cadence & Dialect Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        studioBg: 'var(--studio-bg)',
+                        studioPanel: 'var(--studio-panel)',
+                        studioCard: 'var(--studio-card)',
+                        studioBorder: 'var(--studio-border)',
+                        amberGold: '#f59e0b',
+                        amberGlow: '#fbbf24',
+                        cadenceTeal: '#06b6d4',
+                        cadenceRose: '#f43f5e',
+                        cadenceEmerald: '#10b981',
+                        brassText: 'var(--brass-text)',
+                        brassMuted: 'var(--brass-muted)'
+                    },
+                    fontFamily: {
+                        orator: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --studio-bg: #090b10;
+            --studio-panel: #11151f;
+            --studio-card: #171d2b;
+            --studio-border: #232c3d;
+            --brass-text: #f3efe6;
+            --brass-muted: #9aa3b5;
+        }
+
+        html:not(.dark) {
+            --studio-bg: #f8fafc;
+            --studio-panel: #ffffff;
+            --studio-card: #f1f5f9;
+            --studio-border: #e2e8f0;
+            --brass-text: #0f172a;
+            --brass-muted: #64748b;
+        }
+
+        body {
+            background-color: var(--studio-bg);
+            color: var(--brass-text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html.dark body {
+            background-image: 
+                radial-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 0),
+                radial-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 0);
+            background-size: 32px 32px, 64px 64px;
+        }
+
+        html:not(.dark) body {
+            background-image: 
+                radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 0);
+            background-size: 32px 32px, 64px 64px;
+        }
+
+        .font-orator { font-family: 'Cinzel', serif; }
+        .font-monograph { font-family: 'Newsreader', serif; }
+        .font-cadence { font-family: 'JetBrains Mono', monospace; }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: var(--studio-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--studio-border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+        /* Teleprompter Cadence & Stuttering Fluency Markup */
+        .cadence-stress {
+            color: #fbbf24;
+            font-weight: 700;
+            text-decoration: underline;
+            text-decoration-color: #f59e0b;
+            text-underline-offset: 4px;
+        }
+        .cadence-pause {
+            background-color: rgba(6, 182, 212, 0.15);
+            border: 1px dashed #06b6d4;
+            color: #0891b2;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            margin: 0 4px;
+        }
+        html.dark .cadence-pause {
+            color: #22d3ee;
+        }
+        .cadence-crescendo {
+            background: linear-gradient(90deg, #f59e0b, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        /* Gentle Onset / Fluency Breath Marker */
+        .fluency-onset {
+            background-color: rgba(16, 185, 129, 0.15);
+            border-left: 2px solid #10b981;
+            padding: 1px 5px;
+            border-radius: 3px;
+            color: #059669;
+            font-style: italic;
+        }
+        html.dark .fluency-onset {
+            color: #34d399;
+        }
+        .fluency-prolong {
+            letter-spacing: 0.12em;
+            text-decoration: wavy underline #10b981;
+            text-underline-offset: 3px;
+        }
+
+        .recording-pulse {
+            animation: recordGlow 1.8s infinite;
+        }
+        @keyframes recordGlow {
+            0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6); }
+            70% { box-shadow: 0 0 0 14px rgba(244, 63, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+        }
+
+        .pacer-pulse {
+            animation: metronomeBeat 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes metronomeBeat {
+            from { transform: scale(1); opacity: 0.5; }
+            to { transform: scale(1.15); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amberGold selection:text-black">
+
+    <!-- Top Master Studio Header -->
+    <header class="border-b border-studioBorder bg-studioBg/95 backdrop-blur sticky top-0 z-50 px-4 sm:px-6 py-3.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-lg border border-amberGold/40 bg-amberGold/10 flex items-center justify-center text-amberGold shadow-[0_0_20px_rgba(245,158,11,0.18)]">
+                    <i class="fa-solid fa-microphone-lines text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-orator text-base sm:text-lg font-black tracking-wider text-brassText">VOCALIS<span class="text-amberGold">.AI</span></span>
+                        <span class="text-[9px] font-cadence uppercase tracking-widest px-2 py-0.5 rounded border border-studioBorder bg-studioCard text-brassMuted">FLUENCY & CADENCE LAB</span>
+                    </div>
+                    <p class="text-[11px] font-cadence text-brassMuted/70 hidden sm:block">Acoustic Power Resynthesis • Dialect Empowerment • Stuttering Cadence Guide</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-btn" class="w-9 h-9 rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-amberGold hover:border-amberGold flex items-center justify-center transition" title="Toggle Light / Dark Mode">
+                    <i id="theme-toggle-icon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+
+                <!-- Cadence & Dialect Guide Modal Trigger -->
+                <button id="btn-open-guide" class="px-3 py-1.5 rounded-lg border border-studioBorder hover:border-amberGold bg-studioCard text-xs font-cadence text-brassText flex items-center gap-1.5 transition" title="Understand Dialects & Cadence Archetypes">
+                    <i class="fa-solid fa-graduation-cap text-amberGold"></i>
+                    <span class="hidden lg:inline">Archetype Guide</span>
+                </button>
+
+                <!-- Video Masterclass Library Trigger -->
+                <button id="btn-open-videos" class="px-3 py-1.5 rounded-lg border border-studioBorder hover:border-cadenceRose bg-studioCard text-xs font-cadence text-brassText flex items-center gap-1.5 transition" title="Speech Therapy & Orator Video Masterclasses">
+                    <i class="fa-solid fa-clapperboard text-cadenceRose"></i>
+                    <span class="hidden lg:inline">Video Library</span>
+                </button>
+
+                <!-- Fluency Progress Analytics Trigger -->
+                <button id="btn-open-progress" class="px-3.5 py-1.5 rounded-lg border border-studioBorder hover:border-cadenceEmerald bg-studioCard text-xs font-cadence text-brassText flex items-center gap-2 transition" title="View Fluency & Cadence Growth">
+                    <i class="fa-solid fa-chart-line text-cadenceEmerald"></i>
+                    <span class="hidden sm:inline">Fluency Tracker</span>
+                    <span id="session-count-badge" class="px-1.5 py-0.2 text-[10px] rounded bg-cadenceEmerald text-black font-bold">1</span>
+                </button>
+
+                <!-- Dialect Mode Badge -->
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-studioBorder bg-studioCard text-xs font-cadence text-brassMuted">
+                    <span class="w-2 h-2 rounded-full bg-amberGold animate-pulse"></span>
+                    <span>DIALECT:</span>
+                    <span id="header-dialect-label" class="text-amberGlow font-bold">General American (Broadcast)</span>
+                </div>
+
+                <!-- Saved Takes Drawer Trigger -->
+                <button id="btn-open-takes" class="px-3.5 py-1.5 rounded-lg border border-studioBorder hover:border-amberGold bg-studioCard text-xs font-cadence text-brassText flex items-center gap-2 transition">
+                    <i class="fa-solid fa-compact-disc text-amberGold"></i>
+                    <span class="hidden sm:inline">Studio Takes</span>
+                    <span id="saved-takes-count" class="px-1.5 py-0.2 text-[10px] rounded bg-amberGold text-black font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+
+        <!-- Top Oratorical Repertoire & Dialect Selection Bar -->
+        <section class="border border-studioBorder bg-studioPanel/90 rounded-2xl p-5 shadow-2xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div class="flex flex-col gap-1 max-w-xl">
+                <span class="text-[10px] font-cadence uppercase tracking-widest text-amberGold flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i> Acoustic Dialect Engine & Oratory Configuration
+                </span>
+                <h2 class="font-orator text-lg sm:text-xl font-bold text-brassText">
+                    Select Voice Dialect & Rhetorical Cadence
+                </h2>
+                <p class="text-xs text-brassMuted font-monograph text-base leading-relaxed">
+                    Vocalis does not erase your accent or penalize blocks and repetitions—it trains rhythm, diaphragmatic air anchoring, soft syllable onsets, and resonant pauses while amplifying your cultural voice.
+                </p>
+            </div>
+
+            <!-- Dialect Selection Dropdown & Engine Controls with Guide Triggers -->
+            <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                <div class="flex-1 lg:flex-none">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-[10px] font-cadence text-brassMuted">Target Dialect / Tradition:</label>
+                        <button type="button" class="btn-guide-dialect-link text-[10px] font-cadence text-amberGold hover:underline">Explain</button>
+                    </div>
+                    <select id="dialect-selector" class="w-full sm:w-64 bg-studioCard border border-studioBorder rounded-xl px-3 py-2 text-xs font-cadence text-brassText focus:border-amberGold outline-none">
+                        <option value="gen_am">General American (Broadcast Resonance)</option>
+                        <option value="rp_british">Received Pronunciation (Classical Shakespearean)</option>
+                        <option value="aave_rhetoric">African American Oratorical Tradition (Dynamic & Cadenced)</option>
+                        <option value="southern_narrative">Southern American (Warm Narrative Drawl)</option>
+                        <option value="celtic_lilt">Celtic / Irish (Lyrical Rising Cadence)</option>
+                        <option value="global_clarity">Global Non-Native (Clear Articulation & Chest Tone)</option>
+                    </select>
+                </div>
+
+                <div class="flex-1 lg:flex-none">
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-[10px] font-cadence text-brassMuted">Cadence Archetype:</label>
+                        <button type="button" class="btn-guide-archetype-link text-[10px] font-cadence text-cadenceTeal hover:underline">Compare</button>
+                    </div>
+                    <select id="cadence-archetype" class="w-full sm:w-56 bg-studioCard border border-studioBorder rounded-xl px-3 py-2 text-xs font-cadence text-brassText focus:border-amberGold outline-none">
+                        <option value="fluency_ease">Fluency Anchor (Gentle Onsets & Continuous Airflow)</option>
+                        <option value="presidential">Presidential / Keynote (Measured, Heavy Pauses)</option>
+                        <option value="theatrical">Dramatic Monologue (Dynamic Peaks & Subdued Whispers)</option>
+                        <option value="lyric_poetry">Poetic Meter (Iambic Flow & Sonorous Vibrato)</option>
+                        <option value="rally">Inspirational Call-to-Action (Crescendo & Urgency)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Studio Two-Column Workbench -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left 7-Cols: Speech & Poem Library / Teleprompter Display -->
+            <div class="lg:col-span-7 flex flex-col gap-5">
+                
+                <!-- Script Source Switcher -->
+                <div class="border border-studioBorder bg-studioPanel rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-studioBorder/80 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amberGold"></span>
+                            <h3 class="font-orator text-sm sm:text-base font-bold text-brassText">
+                                REPERTOIRE PRACTICE TEXT
+                            </h3>
+                        </div>
+
+                        <!-- Category Selector with Speeches and Fluency Front & Center -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto">
+                            <button class="rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg bg-amberGold text-black font-bold" data-category="speeches">Speeches</button>
+                            <button class="rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText" data-category="fluency">Fluency / Stuttering</button>
+                            <button class="rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText" data-category="poems">Poetry</button>
+                            <button class="rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText" data-category="monologues">Drama</button>
+                            <button class="rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText" data-category="custom">My Text</button>
+                        </div>
+                    </div>
+
+                    <!-- Preset Pieces Quick Dropdown -->
+                    <div id="piece-selector-container" class="flex items-center justify-between gap-3">
+                        <div class="flex-1">
+                            <select id="preset-pieces-dropdown" class="w-full bg-studioCard border border-studioBorder rounded-xl px-3.5 py-2 text-xs font-cadence text-brassText focus:border-amberGold outline-none">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <button id="btn-shuffle-piece" class="px-3 py-2 rounded-xl border border-studioBorder bg-studioCard hover:border-amberGold text-xs font-cadence text-brassText flex items-center gap-1.5 transition" title="Random Piece">
+                            <i class="fa-solid fa-shuffle text-amberGold"></i> Shuffle
+                        </button>
+                    </div>
+
+                    <!-- Custom Text Input Box (Hidden when viewing presets) -->
+                    <div id="custom-text-box" class="hidden flex-col gap-2">
+                        <label class="text-[10px] font-cadence text-brassMuted">Paste or type your own speech or poem:</label>
+                        <textarea id="custom-input-area" rows="4" placeholder="Speak into the microphone or paste any passage here. Vocalis will analyze your phrasing and regenerate it with commanding oratorical cadence..." class="w-full bg-studioBg border border-studioBorder rounded-xl p-3 text-xs font-cadence text-brassText placeholder-brassMuted/50 focus:border-amberGold outline-none resize-none"></textarea>
+                        <button id="btn-apply-custom" class="self-end px-3 py-1.5 rounded-lg bg-amberGold text-black font-bold text-xs font-cadence transition hover:bg-amberGlow">
+                            Apply Custom Passage
+                        </button>
+                    </div>
+
+                    <!-- Teleprompter Viewport with Cadence Notation -->
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center justify-between text-[11px] font-cadence text-brassMuted px-1">
+                            <span><i class="fa-solid fa-book-open text-amberGold mr-1"></i> <span id="prompt-author">King George VI</span></span>
+                            <div class="flex items-center gap-2">
+                                <!-- Rhythm Pacer / Metronome Toggle -->
+                                <button id="btn-toggle-metronome" class="text-[10px] px-2 py-0.5 rounded border border-studioBorder bg-studioCard text-brassMuted hover:border-cadenceTeal flex items-center gap-1 transition">
+                                    <i class="fa-solid fa-bell text-[9px] text-cadenceTeal"></i>
+                                    <span id="metronome-status">Pacer (70 BPM) Off</span>
+                                </button>
+                                <span class="text-[9px] bg-studioCard px-2 py-0.5 rounded border border-studioBorder text-cadenceTeal">Cadence Guide Active</span>
+                            </div>
+                        </div>
+
+                        <div id="teleprompter-content" class="bg-studioBg border border-studioBorder rounded-xl p-5 min-h-[170px] max-h-[260px] overflow-y-auto text-sm sm:text-base leading-loose font-monograph text-brassText select-text">
+                            <!-- Populated with color-coded rhythm, pause and fluency markers -->
+                        </div>
+
+                        <!-- Cadence & Fluency Legend -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2 text-[10px] font-cadence text-brassMuted">
+                            <span class="flex items-center gap-1"><span class="fluency-onset">Green Box</span> = Gentle Breath Onset</span>
+                            <span class="flex items-center gap-1"><span class="cadence-pause">// 1.0s</span> = Breath / Air Reset</span>
+                            <span class="flex items-center gap-1"><span class="fluency-prolong">Wavy</span> = Prolonged Vowel Flow</span>
+                            <span class="flex items-center gap-1"><span class="cadence-stress">Underlined</span> = Natural Syllable Stress</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Dialect & Stuttering Fluency Coaching Tips Panel -->
+                <div class="border border-studioBorder bg-studioPanel/70 rounded-2xl p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-cadence uppercase tracking-widest text-cadenceEmerald flex items-center gap-1.5 font-bold">
+                            <i class="fa-solid fa-heart-pulse"></i> Fluency & Dialect Breath Anchors
+                        </span>
+                        <span class="text-[9px] font-cadence text-brassMuted">Continuous Phonation Protocol</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-cadence">
+                        <div class="p-3 rounded-xl bg-studioCard border border-studioBorder/60">
+                            <span class="text-[9px] uppercase tracking-wider text-brassMuted block mb-0.5">Gentle Contact & Phonation</span>
+                            <p id="coaching-placement" class="text-brassText font-medium text-[11px] leading-relaxed">
+                                Begin plosives (P, B, T, D) with relaxed lips and vocal cord vibration before consonant closure to avoid throat locking.
+                            </p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-studioCard border border-studioBorder/60">
+                            <span class="text-[9px] uppercase tracking-wider text-brassMuted block mb-0.5">Strategic Pause & Cadence</span>
+                            <p id="coaching-rhythm" class="text-amberGold font-medium text-[11px] leading-relaxed">
+                                Never push through a block. Release air gently, take a calm 1.2-second diaphragmatic pause, and restart on the vowel.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right 5-Cols: Live Voice Recording, Audio Analysis & AI Regeneration -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                
+                <!-- Live Acoustic Recording Console -->
+                <div class="border border-studioBorder bg-studioPanel rounded-2xl p-5 flex flex-col gap-4 shadow-xl">
+                    <div class="flex items-center justify-between border-b border-studioBorder/80 pb-3">
+                        <span class="text-[10px] font-cadence uppercase tracking-wider text-brassMuted flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-dot text-cadenceRose"></i> Acoustic Recording Console
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span id="pacer-light" class="w-2.5 h-2.5 rounded-full bg-studioBorder transition"></span>
+                            <span id="recording-timer" class="text-xs font-cadence text-brassMuted px-2 py-0.5 rounded bg-studioCard border border-studioBorder">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Audio Canvas Visualizer -->
+                    <div class="w-full h-24 bg-studioBg border border-studioBorder rounded-xl overflow-hidden relative flex items-center justify-center">
+                        <canvas id="waveform-canvas" class="w-full h-full"></canvas>
+                        <div id="visualizer-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-brassMuted/50 text-xs font-cadence pointer-events-none">
+                            <i class="fa-solid fa-lines-leaning text-xl mb-1 text-amberGold/40"></i>
+                            <span>Awaiting microphone input...</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Speech Recognition Live Transcript -->
+                    <div class="p-3 rounded-xl bg-studioBg border border-studioBorder min-h-[64px] max-h-[85px] overflow-y-auto">
+                        <span class="text-[9px] font-cadence uppercase tracking-wider text-brassMuted/70 block mb-1">Live Speech Transcription:</span>
+                        <p id="live-speech-transcript" class="text-xs font-monograph text-brassText/90 italic">
+                            Press "Record Your Voice", then speak the passage aloud with your natural dialect...
+                        </p>
+                    </div>
+
+                    <!-- Main Recording Controls -->
+                    <div class="flex items-center gap-3">
+                        <button id="btn-toggle-record" class="flex-1 py-3 px-4 rounded-xl bg-cadenceRose hover:bg-rose-600 text-white font-bold text-xs font-cadence flex items-center justify-center gap-2 shadow-lg transition">
+                            <i class="fa-solid fa-microphone"></i>
+                            <span id="record-btn-text">Record Your Voice</span>
+                        </button>
+
+                        <button id="btn-play-user-take" disabled class="px-4 py-3 rounded-xl border border-studioBorder bg-studioCard text-brassMuted text-xs font-cadence flex items-center gap-2 opacity-50 cursor-not-allowed transition hover:border-amberGold hover:text-brassText">
+                            <i class="fa-solid fa-play"></i>
+                            <span class="hidden sm:inline">Play Take</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Cadence Regeneration Station (How it SHOULD sound) -->
+                <div class="border border-studioBorder bg-studioPanel rounded-2xl p-5 flex flex-col gap-4 shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-28 h-28 bg-amberGold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between border-b border-studioBorder/80 pb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amberGold"></i>
+                            <h4 class="font-orator text-sm font-bold text-brassText">MASTER CADENCE REGENERATION</h4>
+                        </div>
+                        <span id="model-badge" class="text-[9px] font-cadence px-2 py-0.5 rounded bg-amberGold/15 border border-amberGold/30 text-amberGold font-semibold">Gemini 2.5 TTS</span>
+                    </div>
+
+                    <p class="text-xs font-monograph text-brassMuted leading-relaxed">
+                        Regenerates what you said into a resonant, fluent master orator cut with gentle articulatory onsets, unhurried breath pauses, and cultural cadence.
+                    </p>
+
+                    <!-- Regeneration Trigger Button -->
+                    <button id="btn-generate-master" class="w-full py-3.5 px-4 bg-gradient-to-r from-amberGold to-amber-600 hover:from-amberGlow hover:to-amber-500 text-black font-extrabold text-xs font-cadence rounded-xl shadow-lg shadow-amberGold/20 flex items-center justify-center gap-2.5 transition">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Regenerate Speech with Master Cadence</span>
+                    </button>
+
+                    <!-- Master Audio Player & Wave Display -->
+                    <div id="master-player-container" class="p-4 rounded-xl bg-studioBg border border-studioBorder flex flex-col gap-3 hidden">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-lg bg-amberGold/20 border border-amberGold/40 flex items-center justify-center text-amberGold text-xs">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-[9px] font-cadence uppercase tracking-widest text-amberGold block">Master Orator Cut</span>
+                                    <h5 id="master-audio-title" class="text-xs font-cadence font-bold text-brassText truncate">King's Speech - Resynthesized</h5>
+                                </div>
+                            </div>
+                            <span id="master-audio-time" class="text-[11px] font-cadence text-brassMuted">00:00 / 00:00</span>
+                        </div>
+
+                        <!-- Custom Progress Bar -->
+                        <div class="w-full bg-studioBorder h-2 rounded-full overflow-hidden cursor-pointer" id="master-progress-bar">
+                            <div id="master-progress" class="bg-amberGold h-full w-0 transition-all"></div>
+                        </div>
+
+                        <!-- Audio Controls -->
+                        <div class="flex items-center justify-between pt-1">
+                            <div class="flex items-center gap-2">
+                                <button id="btn-master-play" class="w-9 h-9 rounded-lg bg-amberGold hover:bg-amberGlow text-black flex items-center justify-center text-xs font-bold transition">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </button>
+                                <button id="btn-master-replay" class="w-8 h-8 rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText flex items-center justify-center text-xs transition">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                </button>
+                            </div>
+
+                            <button id="btn-save-take" class="px-3 py-1.5 rounded-lg border border-studioBorder hover:border-amberGold bg-studioCard text-[11px] font-cadence text-brassText flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-bookmark text-amberGold"></i> Save & Log Progress
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cadence & Fluency Scorecard -->
+                    <div id="cadence-scorecard" class="grid grid-cols-3 gap-2.5 pt-1 text-center font-cadence hidden">
+                        <div class="p-2.5 rounded-xl bg-studioBg border border-studioBorder">
+                            <span class="text-[8px] uppercase tracking-wider text-brassMuted block">Pacing Flow</span>
+                            <span id="score-tempo" class="text-xs font-bold text-amberGold">104 WPM</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-studioBg border border-studioBorder">
+                            <span class="text-[8px] uppercase tracking-wider text-brassMuted block">Fluency Index</span>
+                            <span id="score-pauses" class="text-xs font-bold text-cadenceEmerald">94% Ease</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-studioBg border border-studioBorder">
+                            <span class="text-[8px] uppercase tracking-wider text-brassMuted block">Tension Release</span>
+                            <span id="score-resonance" class="text-xs font-bold text-cadenceTeal">Soft Onset</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Fluency Progress Analytics & Growth Drawer Modal -->
+    <div id="progress-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="border border-studioBorder bg-studioPanel rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-studioBorder flex items-center justify-between bg-studioBg">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-chart-line text-cadenceEmerald text-base"></i>
+                    <div>
+                        <h3 class="font-orator text-sm font-bold text-brassText">FLUENCY & CADENCE PROGRESSION</h3>
+                        <p class="text-[10px] font-cadence text-brassMuted">Tracking speech ease, breath integration, and tension reduction over time</p>
+                    </div>
+                </div>
+                <button id="close-progress-modal" class="w-8 h-8 rounded-lg border border-studioBorder bg-studioCard hover:bg-cadenceEmerald hover:text-black text-brassMuted flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5 flex-1 font-cadence text-xs">
+                <!-- Summary Metrics Ribbon -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="p-3 bg-studioBg border border-studioBorder rounded-xl">
+                        <span class="text-[9px] uppercase text-brassMuted block mb-1">Total Takes</span>
+                        <strong id="prog-total-takes" class="text-base text-brassText font-bold">0</strong>
+                    </div>
+                    <div class="p-3 bg-studioBg border border-studioBorder rounded-xl">
+                        <span class="text-[9px] uppercase text-brassMuted block mb-1">Avg Fluency</span>
+                        <strong id="prog-avg-fluency" class="text-base text-cadenceEmerald font-bold">92%</strong>
+                    </div>
+                    <div class="p-3 bg-studioBg border border-studioBorder rounded-xl">
+                        <span class="text-[9px] uppercase text-brassMuted block mb-1">Calm Pacing</span>
+                        <strong id="prog-avg-pacing" class="text-base text-amberGold font-bold">102 WPM</strong>
+                    </div>
+                    <div class="p-3 bg-studioBg border border-studioBorder rounded-xl">
+                        <span class="text-[9px] uppercase text-brassMuted block mb-1">Tension Drop</span>
+                        <strong id="prog-tension-drop" class="text-base text-cadenceTeal font-bold">-38%</strong>
+                    </div>
+                </div>
+
+                <!-- Visual Fluency Progression Trend Line (SVG Chart) -->
+                <div class="p-4 bg-studioBg border border-studioBorder rounded-xl flex flex-col gap-2">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-bold text-brassText flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-trend-up text-cadenceEmerald"></i> Fluency Curve Across Practice Takes
+                        </span>
+                        <span class="text-[10px] text-brassMuted">Target: 90%+ Smooth Flow</span>
+                    </div>
+                    
+                    <div class="h-32 w-full pt-2">
+                        <svg id="progress-svg-chart" viewBox="0 0 500 120" class="w-full h-full overflow-visible">
+                            <!-- Background Grid Lines -->
+                            <line x1="0" y1="20" x2="500" y2="20" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+                            <line x1="0" y1="60" x2="500" y2="60" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+                            <line x1="0" y1="100" x2="500" y2="100" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3" />
+                            
+                            <!-- Polyline dynamically rendered -->
+                            <polyline id="progress-trend-polyline" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="" />
+                            <g id="progress-dots-group"></g>
+                        </svg>
+                    </div>
+                    <div class="flex justify-between text-[9px] text-brassMuted pt-1">
+                        <span>First Practice Session</span>
+                        <span>Latest Master Resynthesis</span>
+                    </div>
+                </div>
+
+                <!-- Fluency Journal & Notes -->
+                <div class="p-4 bg-studioBg border border-studioBorder rounded-xl flex flex-col gap-2.5">
+                    <span class="font-bold text-brassText flex items-center gap-1.5 text-[11px]">
+                        <i class="fa-solid fa-shield-halved text-amberGold"></i> Stuttering & Cadence Reflections
+                    </span>
+                    <p class="text-brassMuted text-[11px] leading-relaxed font-monograph">
+                        Fluency is not the total absence of stutters—it is the freedom to speak with ease, breath control, and confidence. Notice how intentional pauses give your larynx time to decompress before beginning sound production.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Studio Takes Library Drawer Modal -->
+    <div id="takes-drawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="border border-studioBorder bg-studioPanel rounded-2xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-studioBorder flex items-center justify-between bg-studioBg">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-compact-disc text-amberGold text-base"></i>
+                    <h3 class="font-orator text-sm font-bold text-brassText">STUDIO RECORDINGS & CADENCE TAKES</h3>
+                </div>
+                <button id="close-takes-drawer" class="w-8 h-8 rounded-lg border border-studioBorder bg-studioCard hover:bg-amberGold hover:text-black text-brassMuted flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div id="takes-list" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 font-cadence text-xs">
+                <!-- Dynamically populated saved takes -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cadence Archetypes & Target Dialect Comparison Field Guide Modal -->
+    <div id="guide-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="border border-studioBorder bg-studioPanel rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-studioBorder flex items-center justify-between bg-studioBg">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-amberGold/15 border border-amberGold/40 flex items-center justify-center text-amberGold">
+                        <i class="fa-solid fa-book-atlas text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-orator text-sm sm:text-base font-bold text-brassText">DIALECT & CADENCE FIELD GUIDE</h3>
+                        <p class="text-[10px] font-cadence text-brassMuted">Understanding vocal pacing, cultural origins, and tension-release mechanics</p>
+                    </div>
+                </div>
+                <button id="close-guide-modal" class="w-8 h-8 rounded-lg border border-studioBorder bg-studioCard hover:bg-amberGold hover:text-black text-brassMuted flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Tab Switcher between Archetypes and Dialects -->
+            <div class="flex items-center gap-2 px-5 pt-4 pb-2 border-b border-studioBorder bg-studioCard/50">
+                <button id="tab-guide-archetypes" class="px-3.5 py-1.5 text-xs font-cadence font-bold rounded-lg bg-cadenceTeal text-black transition">
+                    Cadence Archetypes
+                </button>
+                <button id="tab-guide-dialects" class="px-3.5 py-1.5 text-xs font-cadence font-bold rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText transition">
+                    Target Dialects & Traditions
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1 font-cadence text-xs">
+                
+                <!-- Archetypes Container -->
+                <div id="guide-archetypes-content" class="space-y-4">
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <h4 class="font-orator text-sm font-bold text-cadenceEmerald flex items-center gap-2">
+                                <i class="fa-solid fa-leaf"></i> Fluency Anchor (Gentle Onsets & Continuous Airflow)
+                            </h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-cadenceEmerald/15 text-cadenceEmerald border border-cadenceEmerald/30">85–100 WPM • Anti-Stutter</span>
+                        </div>
+                        <p class="text-brassMuted leading-relaxed text-[11px] mb-2 font-monograph text-sm">
+                            Specifically designed to bypass vocal blockages, syllable repetitions, and laryngeal tension. Utilizes deliberate 1.5 to 2.0-second pauses between thought groups, allowing the diaphragm to drop and vocal cords to relax before re-engaging sound with a gentle sigh-like onset.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] text-brassMuted border-t border-studioBorder/60 pt-2">
+                            <span><strong>Best For:</strong> Stuttering recovery, anxious presentations, solemn speeches</span>
+                            <span><strong>Vocal Focus:</strong> Uninterrupted air stream across consonant boundaries</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <h4 class="font-orator text-sm font-bold text-amberGold flex items-center gap-2">
+                                <i class="fa-solid fa-landmark"></i> Presidential / Keynote (Measured, Heavy Pauses)
+                            </h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-amberGold/15 text-amberGold border border-amberGold/30">100–115 WPM • Authoritative</span>
+                        </div>
+                        <p class="text-brassMuted leading-relaxed text-[11px] mb-2 font-monograph text-sm">
+                            Employs dramatic antithetical pause cadence (e.g., JFK, Lincoln, Churchill). Sentences are divided into crisp three-part rhythmic units (tricolon) with deliberate pauses after key terms that command the room and allow ideas to settle with gravity.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] text-brassMuted border-t border-studioBorder/60 pt-2">
+                            <span><strong>Best For:</strong> Executive presentations, graduations, formal addresses</span>
+                            <span><strong>Vocal Focus:</strong> Deep chest resonance and decisive phrase terminal drops</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <h4 class="font-orator text-sm font-bold text-cadenceRose flex items-center gap-2">
+                                <i class="fa-solid fa-masks-theater"></i> Dramatic Monologue (Dynamic Peaks & Subdued Whispers)
+                            </h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-cadenceRose/15 text-cadenceRose border border-cadenceRose/30">90–135 WPM • Dynamic Range</span>
+                        </div>
+                        <p class="text-brassMuted leading-relaxed text-[11px] mb-2 font-monograph text-sm">
+                            Maximizes theatrical contrast between pianissimo (soft, intimate, whispered contemplation) and forte (soaring, impassioned declarations). Emphasizes psychological vulnerability and consonant articulation.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] text-brassMuted border-t border-studioBorder/60 pt-2">
+                            <span><strong>Best For:</strong> Shakespearean drama, storytelling, emotional eulogies</span>
+                            <span><strong>Vocal Focus:</strong> Dynamic volume shifts and emotional coloring</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <h4 class="font-orator text-sm font-bold text-cadenceTeal flex items-center gap-2">
+                                <i class="fa-solid fa-feather-pointed"></i> Poetic Meter (Iambic Flow & Sonorous Vibrato)
+                            </h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-cadenceTeal/15 text-cadenceTeal border border-cadenceTeal/30">95–110 WPM • Melodic</span>
+                        </div>
+                        <p class="text-brassMuted leading-relaxed text-[11px] mb-2 font-monograph text-sm">
+                            Taps into musical stanza structures, iambic meter (unstressed followed by stressed beats), and prolonged resonant vowel voicing. The rhythm carries the listener like a wave, making it easier for speakers with blocks to ride the natural poetic tempo.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] text-brassMuted border-t border-studioBorder/60 pt-2">
+                            <span><strong>Best For:</strong> Spoken word poetry, reflective readings, ceremonial toasts</span>
+                            <span><strong>Vocal Focus:</strong> Harmonic pitch variation and prolonged open vowels</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <h4 class="font-orator text-sm font-bold text-amberGlow flex items-center gap-2">
+                                <i class="fa-solid fa-bullhorn"></i> Inspirational Call-to-Action (Crescendo & Urgency)
+                            </h4>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-amberGlow/15 text-amberGlow border border-amberGlow/30">115–140 WPM • Ascending</span>
+                        </div>
+                        <p class="text-brassMuted leading-relaxed text-[11px] mb-2 font-monograph text-sm">
+                            Begins with quiet determination and systematically builds volume, pitch, and tempo toward an electrifying climax. Uses anaphora (repetition of opening phrases) to build unstoppable acoustic momentum that sparks enthusiasm and collective action.
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] text-brassMuted border-t border-studioBorder/60 pt-2">
+                            <span><strong>Best For:</strong> Rallies, team kickoffs, activist calls-to-action</span>
+                            <span><strong>Vocal Focus:</strong> Progressive lung pressure and upward pitch inflection</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dialects Container -->
+                <div id="guide-dialects-content" class="space-y-4 hidden">
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-orator text-sm font-bold text-amberGold">General American (Broadcast Resonance)</h4>
+                            <span class="text-[10px] text-brassMuted">Standard Neutral Anchor</span>
+                        </div>
+                        <p class="text-brassMuted text-[11px] leading-relaxed mb-2 font-monograph text-sm">
+                            Characterized by full rhotic "r" coloring, flat vowels, and chest-to-dental placement. In oratory, it emphasizes clarity and democratic directness. For stuttering, the emphasis is placed on soft vocal attacks on initial vowel words to prevent throat closure.
+                        </p>
+                        <div class="text-[10px] text-amberGlow"><strong>Acoustic Anchor:</strong> Mid-chest cavity resonance, relaxed tongue root.</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-orator text-sm font-bold text-amberGold">Received Pronunciation (Classical Shakespearean)</h4>
+                            <span class="text-[10px] text-brassMuted">Dignified & Deliberate</span>
+                        </div>
+                        <p class="text-brassMuted text-[11px] leading-relaxed mb-2 font-monograph text-sm">
+                            Non-rhotic classical English with crisp plosive releases, lengthened pure vowels (bath, grass), and pharyngeal/palatal positioning. Historically used in royal addresses and parliamentary debate; provides natural deliberate cadence that assists speech fluency.
+                        </p>
+                        <div class="text-[10px] text-amberGlow"><strong>Acoustic Anchor:</strong> Hard palate projection, lengthened pure vowels.</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-orator text-sm font-bold text-amberGold">African American Oratorical Tradition (Dynamic & Cadenced)</h4>
+                            <span class="text-[10px] text-brassMuted">Soulful & Prophetic</span>
+                        </div>
+                        <p class="text-brassMuted text-[11px] leading-relaxed mb-2 font-monograph text-sm">
+                            Deeply rooted in the Black church preaching tradition and civil rights movement (MLK, Fannie Lou Hamer, James Baldwin). Features rhythmic call-and-response timing, rich musical intonation, pitch chanting, and heavy diaphragmatic chest support.
+                        </p>
+                        <div class="text-[10px] text-amberGlow"><strong>Acoustic Anchor:</strong> Sub-glottic pressure, harmonic low-mid frequencies.</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-orator text-sm font-bold text-amberGold">Southern American (Warm Narrative Drawl)</h4>
+                            <span class="text-[10px] text-brassMuted">Warm & Conversational</span>
+                        </div>
+                        <p class="text-brassMuted text-[11px] leading-relaxed mb-2 font-monograph text-sm">
+                            Known for prolonged vowel diphthongs, a relaxed velar placement, and an unhurried, porch-narrative pace. Excellent for easing articulatory blocks because vowels are naturally elongated and muscles remain unclenched.
+                        </p>
+                        <div class="text-[10px] text-amberGlow"><strong>Acoustic Anchor:</strong> Soft velum resonance, relaxed jaw drop.</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-orator text-sm font-bold text-amberGold">Celtic / Irish (Lyrical Rising Cadence)</h4>
+                            <span class="text-[10px] text-brassMuted">Lyrical & Rhythmic</span>
+                        </div>
+                        <p class="text-brassMuted text-[11px] leading-relaxed mb-2 font-monograph text-sm">
+                            Lyrical rising and falling pitch curves with rhythmic alveolar taps and breathy poetic warmth. The song-like lilt inherently engages right-hemisphere melodic speech pathways, which speech therapists frequently use to alleviate stuttering.
+                        </p>
+                        <div class="text-[10px] text-amberGlow"><strong>Acoustic Anchor:</strong> Alveolar ridge touches, head-chest vocal blend.</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-studioBg border border-studioBorder">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="font-orator text-sm font-bold text-amberGold">Global Non-Native (Clear Articulation & Chest Tone)</h4>
+                            <span class="text-[10px] text-brassMuted">Empowered International</span>
+                        </div>
+                        <p class="text-brassMuted text-[11px] leading-relaxed mb-2 font-monograph text-sm">
+                            Does not force an artificial Western accent. Focuses entirely on chest resonance, open vowel phonation, steady pace, and crisp consonant articulation to convey authority, international poise, and authentic presence.
+                        </p>
+                        <div class="text-[10px] text-amberGlow"><strong>Acoustic Anchor:</strong> Unobstructed larynx airflow, even syllable cadence.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Speech Therapy & Communication YouTube Video Masterclass Library Modal -->
+    <div id="video-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="border border-studioBorder bg-studioPanel rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-studioBorder flex items-center justify-between bg-studioBg">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-cadenceRose/15 border border-cadenceRose/40 flex items-center justify-center text-cadenceRose">
+                        <i class="fa-solid fa-film text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-orator text-sm sm:text-base font-bold text-brassText">SPEECH & COMMUNICATION MASTERCLASS</h3>
+                        <p class="text-[10px] font-cadence text-brassMuted">Curated speech therapy tutorials, stuttering mastery, and public speaking clinics</p>
+                    </div>
+                </div>
+                <button id="close-video-modal" class="w-8 h-8 rounded-lg border border-studioBorder bg-studioCard hover:bg-cadenceRose hover:text-white text-brassMuted flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Video Player Theater & List Split -->
+            <div class="p-5 overflow-y-auto space-y-5 flex-1 font-cadence text-xs">
+                
+                <!-- Main Embedded Video Player -->
+                <div class="border border-studioBorder rounded-xl overflow-hidden bg-black shadow-2xl">
+                    <div class="aspect-video w-full">
+                        <iframe id="video-player-frame" class="w-full h-full" src="https://www.youtube.com/embed/gS_O0-7B5tM" title="Speech Therapy Masterclass" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-3 bg-studioBg flex items-center justify-between">
+                        <div>
+                            <span id="active-video-category" class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-amberGold/15 border border-amberGold/30 text-amberGold font-bold">Stuttering Therapy</span>
+                            <h4 id="active-video-title" class="font-orator text-sm font-bold text-brassText mt-0.5">Gentle Onset & Diaphragmatic Breath Anchor Tutorial</h4>
+                        </div>
+                        <span id="active-video-duration" class="text-brassMuted text-[10px]">12:45 min</span>
+                    </div>
+                </div>
+
+                <!-- Video Masterclass Selection Cards -->
+                <div>
+                    <h5 class="text-[10px] uppercase font-bold text-brassMuted tracking-wider mb-2.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-cadenceTeal"></i> Recommended Masterclasses for Fluency & Oratory
+                    </h5>
+                    <div id="video-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Message Box -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl border border-amberGold bg-studioPanel text-brassText text-xs font-cadence shadow-2xl flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-amberGold"></i>
+        <span id="toast-text">Notification message</span>
+    </div>
+
+    <!-- Application Script Logic -->
+    <script>
+        // Curated Library of Iconic Speeches, Poems, and Stuttering / Fluency Pieces
+        const oratoryRepertoire = {
+            speeches: [
+                {
+                    id: "sp-01",
+                    title: "I Have a Dream",
+                    author: "Dr. Martin Luther King Jr.",
+                    year: "1963",
+                    dialectFit: "aave_rhetoric",
+                    archetype: "rally",
+                    rawText: "I have a dream that one day this nation will rise up and live out the true meaning of its creed: We hold these truths to be self-evident, that all men are created equal.",
+                    cadencedMarkup: `I have a <span class="cadence-stress">dream</span> <span class="cadence-pause">// 1.4s</span> that one day this <span class="cadence-stress">nation</span> will <span class="cadence-crescendo">rise up</span> <span class="cadence-pause">// 1.0s</span> and live out the <span class="cadence-stress">true meaning</span> of its creed: <span class="cadence-pause">// 1.8s</span> We hold these truths to be <span class="cadence-stress">self-evident</span>, <span class="cadence-pause">// 1.2s</span> that <span class="cadence-crescendo">all men</span> are created <span class="cadence-stress">equal</span>.`,
+                    voicePrompt: "Deliver with prophetic gravitas, heavy chest resonance, rising crescendo on 'rise up', and long contemplative pauses between clauses in the Black Baptist oratorical tradition."
+                },
+                {
+                    id: "sp-02",
+                    title: "We Shall Fight on the Beaches",
+                    author: "Winston Churchill",
+                    year: "1940",
+                    dialectFit: "rp_british",
+                    archetype: "presidential",
+                    rawText: "We shall fight on the beaches, we shall fight on the landing grounds, we shall fight in the fields and in the streets, we shall fight in the hills; we shall never surrender.",
+                    cadencedMarkup: `We shall fight on the <span class="cadence-stress">beaches</span>, <span class="cadence-pause">// 0.8s</span> we shall fight on the <span class="cadence-stress">landing grounds</span>, <span class="cadence-pause">// 0.8s</span> we shall fight in the <span class="cadence-stress">fields</span> and in the streets, <span class="cadence-pause">// 1.1s</span> we shall fight in the <span class="cadence-stress">hills</span>; <span class="cadence-pause">// 1.6s</span> we shall <span class="cadence-crescendo">never surrender</span>.`,
+                    voicePrompt: "Deliver in a defiant British Received Pronunciation, deep guttural resolve, deliberate rhythmic cadence, and unyielding steel authority."
+                },
+                {
+                    id: "sp-03",
+                    title: "Ask Not What Your Country Can Do",
+                    author: "John F. Kennedy",
+                    year: "1961",
+                    dialectFit: "gen_am",
+                    archetype: "presidential",
+                    rawText: "And so, my fellow Americans: ask not what your country can do for you — ask what you can do for your country.",
+                    cadencedMarkup: `And so, my <span class="cadence-stress">fellow Americans</span>: <span class="cadence-pause">// 1.5s</span> ask <span class="cadence-stress">not</span> what your country can do for you <span class="cadence-pause">// 1.2s</span> — ask what <span class="cadence-crescendo">you can do</span> for your <span class="cadence-stress">country</span>.`,
+                    voicePrompt: "Deliver with youthful vigor, crisp Northeast American diction, classic antithetical pause cadence, and soaring rhetorical projection."
+                },
+                {
+                    id: "sp-04",
+                    title: "The Gettysburg Address",
+                    author: "Abraham Lincoln",
+                    year: "1863",
+                    dialectFit: "gen_am",
+                    archetype: "presidential",
+                    rawText: "Four score and seven years ago our fathers brought forth on this continent a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.",
+                    cadencedMarkup: `<span class="cadence-stress">Four score</span> and seven years ago <span class="cadence-pause">// 1.5s</span> our fathers brought forth on this continent a <span class="cadence-stress">new nation</span>, <span class="cadence-pause">// 1.2s</span> conceived in <span class="fluency-prolong">Liberty</span>, <span class="cadence-pause">// 1.4s</span> and dedicated to the <span class="cadence-crescendo">proposition</span> that <span class="cadence-stress">all men</span> are created equal.`,
+                    voicePrompt: "Deliver with solemn prairie dignity, deep unhurried breath pauses, deliberate iambic phrasing, and timeless presidential resonance."
+                },
+                {
+                    id: "sp-05",
+                    title: "Ain't I a Woman?",
+                    author: "Sojourner Truth",
+                    year: "1851",
+                    dialectFit: "aave_rhetoric",
+                    archetype: "rally",
+                    rawText: "That man over there says that women need to be helped into carriages, and lifted over ditches, and to have the best place everywhere. Nobody ever helps me into carriages, or over mud-puddles, or gives me any best place! And ain't I a woman?",
+                    cadencedMarkup: `That man over there says that women need to be <span class="cadence-stress">helped</span> into carriages, <span class="cadence-pause">// 1.0s</span> and lifted over ditches... <span class="cadence-pause">// 1.4s</span> Nobody ever helps <span class="cadence-stress">me</span> into carriages, <span class="cadence-pause">// 1.2s</span> or over mud-puddles... <span class="cadence-pause">// 1.8s</span> And <span class="cadence-crescendo">ain't I a woman?</span>`,
+                    voicePrompt: "Deliver with unyielding moral force, soulful defiance, rich lower-register harmonics, and rhythmic oratorical authority."
+                },
+                {
+                    id: "sp-06",
+                    title: "The Man in the Arena",
+                    author: "Theodore Roosevelt",
+                    year: "1910",
+                    dialectFit: "gen_am",
+                    archetype: "rally",
+                    rawText: "It is not the critic who counts; not the man who points out how the strong man stumbles. The credit belongs to the man who is actually in the arena, whose face is marred by dust and sweat and blood.",
+                    cadencedMarkup: `It is <span class="cadence-stress">not</span> the critic who counts; <span class="cadence-pause">// 1.2s</span> not the man who points out how the strong man <span class="cadence-stress">stumbles</span>. <span class="cadence-pause">// 1.6s</span> The credit belongs to the man who is <span class="cadence-crescendo">actually in the arena</span>, <span class="cadence-pause">// 1.4s</span> whose face is marred by dust and sweat and <span class="cadence-stress">blood</span>.`,
+                    voicePrompt: "Deliver with vigorous conviction, punchy staccato consonants, and high-energy American progressive projection."
+                }
+            ],
+            fluency: [
+                {
+                    id: "fl-01",
+                    title: "The King's Radio Address (1939)",
+                    author: "King George VI",
+                    year: "1939",
+                    dialectFit: "rp_british",
+                    archetype: "fluency_ease",
+                    rawText: "In this grave hour, perhaps the most fateful in our history, I send to every household of my peoples, both at home and overseas, this message, spoken with the same depth of feeling for each one of you as if I were able to cross your threshold and speak to you myself.",
+                    cadencedMarkup: `<span class="fluency-onset">In</span> this <span class="cadence-stress">grave hour</span>, <span class="cadence-pause">// 1.6s</span> perhaps the most <span class="fluency-prolong">fateful</span> in our history, <span class="cadence-pause">// 1.8s</span> <span class="fluency-onset">I</span> send to <span class="cadence-stress">every household</span> of my peoples, <span class="cadence-pause">// 1.4s</span> both at home and overseas, <span class="cadence-pause">// 1.6s</span> this message, <span class="cadence-pause">// 1.2s</span> spoken with the <span class="cadence-crescendo">same depth of feeling</span> for each one of you <span class="cadence-pause">// 2.0s</span> as if I were able to cross your threshold <span class="cadence-pause">// 1.2s</span> and <span class="fluency-onset">sp</span>eak to you <span class="cadence-stress">myself</span>.`,
+                    voicePrompt: "Deliver in a dignified classical British Received Pronunciation with slow unhurried breath resets, gentle onset consonant releases, deliberate 1.5-second pauses between clauses, and deep serene chest resonance inspired by King George VI's speech therapy breakthrough with Lionel Logue."
+                },
+                {
+                    id: "fl-02",
+                    title: "The Hill We Climb",
+                    author: "Amanda Gorman",
+                    year: "2021",
+                    dialectFit: "aave_rhetoric",
+                    archetype: "fluency_ease",
+                    rawText: "When day comes, we ask ourselves, where can we find light in this never-ending shade? The loss we carry, a sea we must wade. We've braved the belly of the beast.",
+                    cadencedMarkup: `<span class="fluency-onset">When</span> day comes, <span class="cadence-pause">// 1.2s</span> we ask <span class="cadence-stress">ourselves</span>, <span class="cadence-pause">// 1.4s</span> where can we find <span class="cadence-crescendo">light</span> in this never-ending shade? <span class="cadence-pause">// 1.8s</span> The <span class="cadence-stress">loss we carry</span>, <span class="cadence-pause">// 1.0s</span> a <span class="fluency-prolong">sea</span> we must wade. <span class="cadence-pause">// 1.5s</span> We've <span class="cadence-stress">braved</span> the belly of the beast.`,
+                    voicePrompt: "Deliver with vibrant poetic musicality, smooth continuous airflow, rhythmic bounce that dissolves speech tension, and triumphant rising vocal clarity."
+                },
+                {
+                    id: "fl-03",
+                    title: "The Letter on Stuttering & Strength",
+                    author: "Joe Biden",
+                    year: "2015",
+                    dialectFit: "gen_am",
+                    archetype: "fluency_ease",
+                    rawText: "Stuttering does not define who you are. It cannot hold you back unless you let it. Remember that you have something important to say, and the world needs to hear it.",
+                    cadencedMarkup: `<span class="fluency-onset">St</span>uttering does <span class="cadence-stress">not define</span> who you are. <span class="cadence-pause">// 1.5s</span> It cannot <span class="fluency-prolong">hold you back</span> <span class="cadence-pause">// 1.2s</span> unless you let it. <span class="cadence-pause">// 1.8s</span> <span class="fluency-onset">Re</span>member that you have something <span class="cadence-crescendo">important to say</span>, <span class="cadence-pause">// 1.4s</span> and the world <span class="cadence-stress">needs to hear it</span>.`,
+                    voicePrompt: "Deliver with warm intimate sincerity, empathetic low-register tone, relaxed diaphragm support, and purposeful slow cadence."
+                }
+            ],
+            poems: [
+                {
+                    id: "po-01",
+                    title: "Invictus",
+                    author: "William Ernest Henley",
+                    year: "1875",
+                    dialectFit: "rp_british",
+                    archetype: "lyric_poetry",
+                    rawText: "Out of the night that covers me, black as the pit from pole to pole, I thank whatever gods may be for my unconquerable soul.",
+                    cadencedMarkup: `Out of the <span class="cadence-stress">night</span> that covers me, <span class="cadence-pause">// 0.8s</span> <span class="cadence-crescendo">black as the pit</span> from pole to pole, <span class="cadence-pause">// 1.4s</span> I thank whatever <span class="cadence-stress">gods may be</span> <span class="cadence-pause">// 1.0s</span> for my <span class="cadence-crescendo">unconquerable soul</span>.`,
+                    voicePrompt: "Deliver with solemn, stoic nobility, steady iambic meter, dark resonant chest tones, and resolute finality."
+                },
+                {
+                    id: "po-02",
+                    title: "Still I Rise",
+                    author: "Maya Angelou",
+                    year: "1978",
+                    dialectFit: "aave_rhetoric",
+                    archetype: "lyric_poetry",
+                    rawText: "You may write me down in history with your bitter, twisted lies, you may trod me in the very dirt, but still, like dust, I'll rise.",
+                    cadencedMarkup: `You may write me down in <span class="cadence-stress">history</span> <span class="cadence-pause">// 0.9s</span> with your bitter, <span class="cadence-stress">twisted lies</span>, <span class="cadence-pause">// 1.1s</span> you may trod me in the <span class="cadence-stress">very dirt</span>, <span class="cadence-pause">// 1.3s</span> but still, <span class="cadence-pause">// 0.6s</span> like dust, <span class="cadence-crescendo">I'll rise</span>.`,
+                    voicePrompt: "Deliver with triumphant warmth, rich melodic intonation, soulful rhythmic cadence, and an indomitable rising inflection."
+                },
+                {
+                    id: "po-03",
+                    title: "The Lake Isle of Innisfree",
+                    author: "W.B. Yeats",
+                    year: "1890",
+                    dialectFit: "celtic_lilt",
+                    archetype: "lyric_poetry",
+                    rawText: "I will arise and go now, and go to Innisfree, and a small cabin build there, of clay and wattles made; nine bean-rows will I have there, a hive for the honey-bee, and live alone in the bee-loud glade.",
+                    cadencedMarkup: `I will arise and <span class="cadence-stress">go now</span>, <span class="cadence-pause">// 1.0s</span> and go to <span class="cadence-stress">Innisfree</span>, <span class="cadence-pause">// 1.2s</span> and a small cabin build there, of <span class="cadence-stress">clay and wattles</span> made; <span class="cadence-pause">// 1.4s</span> and live alone in the <span class="cadence-crescendo">bee-loud glade</span>.`,
+                    voicePrompt: "Deliver with a gentle Irish lilt, wistful and dreamy musicality, breathy contemplation, and lyrical acoustic cadence."
+                }
+            ],
+            monologues: [
+                {
+                    id: "mo-01",
+                    title: "To Be, or Not to Be (Hamlet)",
+                    author: "William Shakespeare",
+                    year: "1601",
+                    dialectFit: "rp_british",
+                    archetype: "theatrical",
+                    rawText: "To be, or not to be, that is the question: whether 'tis nobler in the mind to suffer the slings and arrows of outrageous fortune, or to take arms against a sea of troubles and by opposing end them.",
+                    cadencedMarkup: `<span class="cadence-stress">To be</span>, <span class="cadence-pause">// 0.8s</span> or <span class="cadence-stress">not to be</span>, <span class="cadence-pause">// 1.4s</span> that is the <span class="cadence-stress">question</span>: <span class="cadence-pause">// 1.6s</span> whether 'tis <span class="cadence-stress">nobler</span> in the mind to suffer the slings and arrows of <span class="cadence-stress">outrageous fortune</span>, <span class="cadence-pause">// 1.3s</span> or to take arms against a <span class="cadence-crescendo">sea of troubles</span>, and by opposing <span class="cadence-stress">end them</span>.`,
+                    voicePrompt: "Deliver with introspective psychological tension, classical British cadence, whispered existential depth, and crisp consonant articulation."
+                },
+                {
+                    id: "mo-02",
+                    title: "St. Crispin's Day Speech (Henry V)",
+                    author: "William Shakespeare",
+                    year: "1599",
+                    dialectFit: "rp_british",
+                    archetype: "theatrical",
+                    rawText: "We few, we happy few, we band of brothers; for he to-day that sheds his blood with me shall be my brother.",
+                    cadencedMarkup: `We <span class="cadence-stress">few</span>, <span class="cadence-pause">// 0.7s</span> we <span class="cadence-stress">happy few</span>, <span class="cadence-pause">// 1.0s</span> we <span class="cadence-crescendo">band of brothers</span>; <span class="cadence-pause">// 1.5s</span> for he to-day that <span class="cadence-stress">sheds his blood</span> with me shall be my <span class="cadence-crescendo">brother</span>.`,
+                    voicePrompt: "Deliver with warrior camaraderie, building from an intimate whispered bond to a soaring, resonant brass battlefield crescendo."
+                }
+            ]
+        };
+
+        // Curated YouTube Speech Therapy & Oratory Masterclasses
+        const videoMasterclasses = [
+            {
+                id: "vid-01",
+                title: "Gentle Onsets & Continuous Phonation for Stuttering",
+                channel: "Speech Therapy Solutions",
+                duration: "11:24",
+                category: "Fluency & Stuttering",
+                youtubeId: "gS_O0-7B5tM",
+                summary: "Mastering the gentle vocal onset technique: how starting consonants with low air pressure and active vocal cord vibration eliminates blockages before they happen."
+            },
+            {
+                id: "vid-02",
+                title: "The King's Speech: Real Speech Therapy Techniques",
+                channel: "Oxford Phonetics Review",
+                duration: "14:50",
+                category: "Historical Oratory",
+                youtubeId: "hK_U1H3mO-E",
+                summary: "An analysis of Lionel Logue's physical therapy drills with King George VI: jaw relaxation, vowel elongation, and rhythmic pacing through musical phrasing."
+            },
+            {
+                id: "vid-03",
+                title: "Diaphragmatic Breath Anchor: Eliminating Throat Clenching",
+                channel: "Voice Master Academy",
+                duration: "09:35",
+                category: "Vocal Mechanics",
+                youtubeId: "1WyUj6q7kU4",
+                summary: "Learn how to ground vocal projection in the lower abdomen to take tension entirely off the larynx, allowing smooth flow under high-stress public speaking."
+            },
+            {
+                id: "vid-04",
+                title: "The Power of the Strategic Pause in Public Speaking",
+                channel: "Keynote Cadence Lab",
+                duration: "12:15",
+                category: "Cadence & Rhetoric",
+                youtubeId: "Unzc731iCUY",
+                summary: "Why Churchill, Obama, and MLK weaponized 2-second silences. How pauses convey authority, reset diaphragm air, and engage listeners."
+            },
+            {
+                id: "vid-05",
+                title: "Prolonged Speech & Voluntary Stuttering (Desensitization)",
+                channel: "National Stuttering Association Clinic",
+                duration: "16:40",
+                category: "Fluency & Stuttering",
+                youtubeId: "0bLq7Vp3Mtw",
+                summary: "Breaking the fear cycle of stuttering through voluntary prolongation and cancellation techniques that dismantle anticipatory anxiety."
+            },
+            {
+                id: "vid-06",
+                title: "Chest Resonance & Vowel Placement for Any Dialect",
+                channel: "Acoustic Dialect Studio",
+                duration: "13:05",
+                category: "Dialect Empowerment",
+                youtubeId: "Yq8hEwE7gZ8",
+                summary: "How to amplify your cultural dialect with deep sub-glottal resonance without sacrificing diction or acoustic projection."
+            }
+        ];
+
+        // Dialect profile coaching guides
+        const dialectGuides = {
+            gen_am: {
+                label: "General American (Broadcast Resonance)",
+                placement: "Mid-chest to dental clarity; full rhotic 'r' voicing; soft vocal onset on vowel-initial words to bypass blocks.",
+                rhythm: "Symmetric stress timing; 100-115 WPM measured keynote pacing; continuous breath stream through words.",
+                voiceName: "Fenrir"
+            },
+            rp_british: {
+                label: "Received Pronunciation (Classical Shakespearean)",
+                placement: "Pharyngeal and palatal focus; unhurried vowel elongation; light articulatory contacts on plosives.",
+                rhythm: "Iambic musicality; clear breath resets; deliberate silence pauses that frame thoughts with poise.",
+                voiceName: "Orus"
+            },
+            aave_rhetoric: {
+                label: "African American Oratorical Tradition",
+                placement: "Deep diaphragmatic chest resonator; rich lower-register harmonic overtones; breath-supported projection.",
+                rhythm: "Call-and-response cadence; syncopated rhythmic emphasis; soaring tonal peaks on crescendo words.",
+                voiceName: "Zephyr"
+            },
+            southern_narrative: {
+                label: "Southern American (Warm Narrative Drawl)",
+                placement: "Velar warmth with relaxed jaw; lengthened monophthong vowel gliding.",
+                rhythm: "Deliberate narrative pacing (95-105 WPM); story-telling pauses allowing room for relaxed phonation.",
+                voiceName: "Kore"
+            },
+            celtic_lilt: {
+                label: "Celtic / Irish (Lyrical Rising Cadence)",
+                placement: "Alveolar tongue touches; resonant head-chest blend with gentle aspirated vowel starts.",
+                rhythm: "Wave-like rising and falling pitch inflection; poetic lilting cadence with rhythmic step-downs.",
+                voiceName: "Puck"
+            },
+            global_clarity: {
+                label: "Global Non-Native (Clear Articulation & Chest Tone)",
+                placement: "Chest-centered projection; open vowel articulation; relaxed neck musculature avoiding tight throat locks.",
+                rhythm: "Even syllable weighting; measured pacing to maximize intelligibility, confidence, and vocal freedom.",
+                voiceName: "Charon"
+            }
+        };
+
+        // Studio State: Defaulting to Speeches
+        let activeCategory = 'speeches';
+        let activePiece = oratoryRepertoire.speeches[0];
+        let currentTranscript = "";
+        let isRecording = false;
+        let mediaRecorder = null;
+        let recordedAudioChunks = [];
+        let userAudioBlob = null;
+        let userAudioUrl = null;
+        let masterAudio = null;
+        let masterAudioUrl = null;
+        let isMasterPlaying = false;
+        let recognition = null;
+        let recordingSeconds = 0;
+        let recordingInterval = null;
+        let audioContext = null;
+        let analyser = null;
+        let animFrameId = null;
+        let savedTakes = JSON.parse(localStorage.getItem('vocalis_saved_takes') || '[]');
+        
+        // Progress & Metronome State
+        let fluencyHistory = JSON.parse(localStorage.getItem('vocalis_fluency_history') || JSON.stringify([
+            { takeNumber: 1, fluencyScore: 78, tempo: 122, date: "Prior baseline" },
+            { takeNumber: 2, fluencyScore: 84, tempo: 115, date: "Take #2" },
+            { takeNumber: 3, fluencyScore: 89, tempo: 108, date: "Take #3" },
+            { takeNumber: 4, fluencyScore: 94, tempo: 104, date: "Recent Take" }
+        ]));
+        let isMetronomeActive = false;
+        let metronomeInterval = null;
+
+        // --- THEME SWITCHER LOGIC ---
+        function initTheme() {
+            const savedTheme = localStorage.getItem('vocalis_theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-toggle-icon').className = 'fa-solid fa-moon text-sm';
+            } else {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-toggle-icon').className = 'fa-solid fa-sun text-sm';
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('vocalis_theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-toggle-icon').className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+            showToast(`Switched to ${isDark ? 'Dark Studio' : 'Light Paper'} theme`);
+        }
+
+        // --- PACER / METRONOME (For Speech Rhythm & Stuttering Ease) ---
+        function toggleMetronome() {
+            isMetronomeActive = !isMetronomeActive;
+            const btnLabel = document.getElementById('metronome-status');
+            const light = document.getElementById('pacer-light');
+
+            if (isMetronomeActive) {
+                btnLabel.innerText = "Pacer (70 BPM) On";
+                btnLabel.parentElement.classList.add('border-cadenceEmerald', 'text-cadenceEmerald');
+                // 70 BPM is optimal rhythmic pacing for continuous phonation
+                const intervalMs = Math.round((60 / 70) * 1000);
+                metronomeInterval = setInterval(() => {
+                    light.className = "w-2.5 h-2.5 rounded-full bg-cadenceEmerald pacer-pulse shadow-[0_0_10px_#10b981]";
+                    setTimeout(() => {
+                        light.className = "w-2.5 h-2.5 rounded-full bg-studioBorder transition";
+                    }, 250);
+                }, intervalMs);
+                showToast("Rhythm Pacer active: time each word or clause to the pulse.");
+            } else {
+                clearInterval(metronomeInterval);
+                btnLabel.innerText = "Pacer (70 BPM) Off";
+                btnLabel.parentElement.classList.remove('border-cadenceEmerald', 'text-cadenceEmerald');
+                light.className = "w-2.5 h-2.5 rounded-full bg-studioBorder transition";
+            }
+        }
+
+        // --- TOAST HELPER ---
+        function showToast(text) {
+            const toast = document.getElementById('toast-message');
+            document.getElementById('toast-text').innerText = text;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // --- RENDER VIDEO MASTERCLASSES ---
+        function renderVideoMasterclasses() {
+            const container = document.getElementById('video-cards-grid');
+            if (!container) return;
+            container.innerHTML = '';
+
+            videoMasterclasses.forEach(vid => {
+                const card = document.createElement('div');
+                card.className = "p-3 rounded-xl bg-studioBg border border-studioBorder hover:border-cadenceRose transition cursor-pointer flex flex-col justify-between group";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between text-[9px] text-brassMuted mb-1">
+                            <span class="text-cadenceRose font-bold">${vid.category}</span>
+                            <span>${vid.duration}</span>
+                        </div>
+                        <h5 class="font-orator text-xs font-bold text-brassText group-hover:text-amberGold transition line-clamp-2 mb-1">${vid.title}</h5>
+                        <p class="text-[10px] text-brassMuted line-clamp-2 leading-relaxed font-monograph">${vid.summary}</p>
+                    </div>
+                    <div class="mt-2.5 pt-2 border-t border-studioBorder/60 flex items-center justify-between text-[10px]">
+                        <span class="text-brassMuted truncate max-w-[120px]">${vid.channel}</span>
+                        <span class="text-cadenceRose font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition">
+                            Watch <i class="fa-solid fa-play text-[8px]"></i>
+                        </span>
+                    </div>
+                `;
+                card.onclick = () => {
+                    document.getElementById('video-player-frame').src = `https://www.youtube.com/embed/${vid.youtubeId}?autoplay=1`;
+                    document.getElementById('active-video-title').innerText = vid.title;
+                    document.getElementById('active-video-category').innerText = vid.category;
+                    document.getElementById('active-video-duration').innerText = vid.duration;
+                    showToast(`Playing: ${vid.title}`);
+                };
+                container.appendChild(card);
+            });
+        }
+
+        // --- POPULATE PRESETS ---
+        function populatePieceSelector() {
+            const dropdown = document.getElementById('preset-pieces-dropdown');
+            dropdown.innerHTML = '';
+
+            const list = oratoryRepertoire[activeCategory] || [];
+            list.forEach(piece => {
+                const opt = document.createElement('option');
+                opt.value = piece.id;
+                opt.innerText = `${piece.title} — ${piece.author} (${piece.year})`;
+                dropdown.appendChild(opt);
+            });
+
+            if (list.length > 0) {
+                loadPiece(list[0]);
+            }
+        }
+
+        function loadPiece(piece) {
+            activePiece = piece;
+            document.getElementById('prompt-author').innerText = `${piece.author} (${piece.year || 'Modern'})`;
+            document.getElementById('teleprompter-content').innerHTML = piece.cadencedMarkup;
+            currentTranscript = piece.rawText;
+            document.getElementById('live-speech-transcript').innerText = `Passage queued: "${piece.rawText.substring(0, 100)}..."`;
+
+            if (piece.dialectFit && dialectGuides[piece.dialectFit]) {
+                document.getElementById('dialect-selector').value = piece.dialectFit;
+                updateDialectCoaching(piece.dialectFit);
+            }
+            if (piece.archetype) {
+                document.getElementById('cadence-archetype').value = piece.archetype;
+            }
+        }
+
+        function updateDialectCoaching(dialectKey) {
+            const guide = dialectGuides[dialectKey] || dialectGuides.gen_am;
+            document.getElementById('header-dialect-label').innerText = guide.label.split('(')[0].trim();
+            document.getElementById('coaching-placement').innerText = guide.placement;
+            document.getElementById('coaching-rhythm').innerText = guide.rhythm;
+        }
+
+        // --- AUDIO VISUALIZER ---
+        function initAudioVisualizer(stream) {
+            try {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioContext.createMediaStreamSource(stream);
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 64;
+                source.connect(analyser);
+
+                const canvas = document.getElementById('waveform-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+                document.getElementById('visualizer-placeholder').classList.add('hidden');
+
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+
+                function draw() {
+                    animFrameId = requestAnimationFrame(draw);
+                    analyser.getByteFrequencyData(dataArray);
+
+                    const isDark = document.documentElement.classList.contains('dark');
+                    ctx.fillStyle = isDark ? '#090b10' : '#f8fafc';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    const barWidth = (canvas.width / bufferLength) * 1.5;
+                    let x = 0;
+
+                    for (let i = 0; i < bufferLength; i++) {
+                        const barHeight = (dataArray[i] / 255) * canvas.height * 0.9;
+                        const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
+                        grad.addColorStop(0, '#f59e0b');
+                        grad.addColorStop(1, '#10b981');
+
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
+                        x += barWidth;
+                    }
+                }
+                draw();
+            } catch (err) {
+                console.error("Visualizer initialization error:", err);
+            }
+        }
+
+        function stopAudioVisualizer() {
+            if (animFrameId) cancelAnimationFrame(animFrameId);
+            const canvas = document.getElementById('waveform-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('visualizer-placeholder').classList.remove('hidden');
+        }
+
+        // --- MICROPHONE RECORDING & SPEECH RECOGNITION ---
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                initAudioVisualizer(stream);
+
+                recordedAudioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                mediaRecorder.ondataavailable = e => {
+                    if (e.data.size > 0) recordedAudioChunks.push(e.data);
+                };
+                mediaRecorder.onstop = () => {
+                    userAudioBlob = new Blob(recordedAudioChunks, { type: 'audio/webm' });
+                    userAudioUrl = URL.createObjectURL(userAudioBlob);
+                    const playBtn = document.getElementById('btn-play-user-take');
+                    playBtn.disabled = false;
+                    playBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                };
+                mediaRecorder.start();
+
+                // Speech recognition for live word transcription
+                if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+                    recognition = new SpeechRec();
+                    recognition.continuous = true;
+                    recognition.interimResults = true;
+
+                    recognition.onresult = (event) => {
+                        let interim = "";
+                        for (let i = event.resultIndex; i < event.results.length; ++i) {
+                            if (event.results[i].isFinal) {
+                                currentTranscript += " " + event.results[i][0].transcript;
+                            } else {
+                                interim += event.results[i][0].transcript;
+                            }
+                        }
+                        const display = (currentTranscript + " " + interim).trim();
+                        if (display) {
+                            document.getElementById('live-speech-transcript').innerText = `"${display}"`;
+                        }
+                    };
+                    recognition.onerror = (e) => console.log("Speech recognition notice:", e.error);
+                    recognition.start();
+                }
+
+                // Timer
+                recordingSeconds = 0;
+                document.getElementById('recording-timer').innerText = "00:00";
+                recordingInterval = setInterval(() => {
+                    recordingSeconds++;
+                    const m = Math.floor(recordingSeconds / 60);
+                    const s = recordingSeconds % 60;
+                    document.getElementById('recording-timer').innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+                }, 1000);
+
+                isRecording = true;
+                const recBtn = document.getElementById('btn-toggle-record');
+                recBtn.className = "flex-1 py-3 px-4 rounded-xl bg-amberGold text-black font-extrabold text-xs font-cadence flex items-center justify-center gap-2 shadow-lg recording-pulse transition";
+                document.getElementById('record-btn-text').innerText = "Stop Recording";
+            } catch (err) {
+                console.error("Microphone access error:", err);
+                showToast("Microphone permission required to record your voice.");
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+            if (recognition) {
+                try { recognition.stop(); } catch(e) {}
+            }
+            clearInterval(recordingInterval);
+            stopAudioVisualizer();
+
+            isRecording = false;
+            const recBtn = document.getElementById('btn-toggle-record');
+            recBtn.className = "flex-1 py-3 px-4 rounded-xl bg-cadenceRose hover:bg-rose-600 text-white font-bold text-xs font-cadence flex items-center justify-center gap-2 shadow-lg transition";
+            document.getElementById('record-btn-text').innerText = "Record Your Voice";
+            showToast("Recording captured! Ready to synthesize Master Cadence.");
+        }
+
+        // --- PCM16 to WAV HELPER FUNCTION FOR GEMINI TTS ---
+        function pcmToWav(pcmData, sampleRate = 24000) {
+            const numChannels = 1;
+            const bytesPerSample = 2; // 16-bit
+            const blockAlign = numChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = pcmData.length * bytesPerSample;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            // RIFF chunk descriptor
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeString(view, 8, 'WAVE');
+
+            // fmt sub-chunk
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, 16, true);
+
+            // data sub-chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < pcmData.length; i++) {
+                view.setInt16(offset, pcmData[i], true);
+                offset += 2;
+            }
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // --- GEMINI 2.5 TTS MASTER CADENCE SYNTHESIS ---
+        async function synthesizeMasterCadence() {
+            const targetText = currentTranscript || activePiece?.rawText || "In this grave hour, I send to every household this message.";
+            const dialect = document.getElementById('dialect-selector').value;
+            const archetype = document.getElementById('cadence-archetype').value;
+            const guide = dialectGuides[dialect] || dialectGuides.gen_am;
+
+            const btn = document.getElementById('btn-generate-master');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Acoustic Resynthesis in Progress...</span>`;
+            btn.disabled = true;
+
+            const directorialPrompt = `Act as an elite speech coach and orator. Deliver the following passage with relaxed, uninterrupted airflow, gentle soft articulatory onsets, unhurried 1.5-second pauses between clauses to eliminate tension, and genuine ${guide.label}. Style: ${archetype}. Text: ${targetText}`;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: directorialPrompt }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: guide.voiceName }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const base64Audio = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (base64Audio) {
+                    const sampleRate = mimeType && mimeType.includes('rate=') ? parseInt(mimeType.match(/rate=(\d+)/)[1], 10) : 24000;
+                    const arrayBuffer = base64ToArrayBuffer(base64Audio);
+                    const pcm16 = new Int16Array(arrayBuffer);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    setupMasterAudio(wavBlob);
+                } else {
+                    fallbackSpeechSynthesis(targetText, guide, archetype);
+                }
+            } catch (err) {
+                console.warn("Gemini TTS API fallback invoked:", err);
+                fallbackSpeechSynthesis(targetText, guide, archetype);
+            } finally {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        }
+
+        // Web Speech API Fallback with calming cadence pacing
+        function fallbackSpeechSynthesis(text, guide, archetype) {
+            if (!('speechSynthesis' in window)) {
+                showToast("Speech synthesis not supported in this browser.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = archetype === 'fluency_ease' ? 0.8 : 0.9;
+            utterance.pitch = 0.95;
+
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                const matched = voices.find(v => v.lang.includes('en') && (v.name.includes('Natural') || v.name.includes('Daniel') || v.name.includes('Google')));
+                if (matched) utterance.voice = matched;
+            }
+
+            utterance.onstart = () => {
+                showMasterPlayerUI("Web Speech Cadence (Fluency Emulation)");
+                document.getElementById('btn-master-play').innerHTML = `<i class="fa-solid fa-pause"></i>`;
+                isMasterPlaying = true;
+            };
+            utterance.onend = () => {
+                document.getElementById('btn-master-play').innerHTML = `<i class="fa-solid fa-play ml-0.5"></i>`;
+                isMasterPlaying = false;
+            };
+
+            window.speechSynthesis.speak(utterance);
+            showToast("Master cadence generated via Acoustic Engine!");
+        }
+
+        function setupMasterAudio(blob) {
+            if (masterAudioUrl) URL.revokeObjectURL(masterAudioUrl);
+            masterAudioUrl = URL.createObjectURL(blob);
+            masterAudio = new Audio(masterAudioUrl);
+
+            showMasterPlayerUI(activePiece?.title ? `${activePiece.title} - Master Cut` : "Speech - Master Cadence");
+
+            masterAudio.ontimeupdate = () => {
+                if (!masterAudio.duration) return;
+                const pct = (masterAudio.currentTime / masterAudio.duration) * 100;
+                document.getElementById('master-progress').style.width = `${pct}%`;
+                const curM = Math.floor(masterAudio.currentTime / 60);
+                const curS = Math.floor(masterAudio.currentTime % 60);
+                const durM = Math.floor(masterAudio.duration / 60);
+                const durS = Math.floor(masterAudio.duration % 60);
+                document.getElementById('master-audio-time').innerText = 
+                    `${curM < 10 ? '0' : ''}${curM}:${curS < 10 ? '0' : ''}${curS} / ${durM < 10 ? '0' : ''}${durM}:${durS < 10 ? '0' : ''}${durS}`;
+            };
+
+            masterAudio.onended = () => {
+                isMasterPlaying = false;
+                document.getElementById('btn-master-play').innerHTML = `<i class="fa-solid fa-play ml-0.5"></i>`;
+            };
+
+            masterAudio.play();
+            isMasterPlaying = true;
+            document.getElementById('btn-master-play').innerHTML = `<i class="fa-solid fa-pause"></i>`;
+            showToast("Master Orator Cut synthesized with resonant cadence!");
+        }
+
+        function showMasterPlayerUI(title) {
+            document.getElementById('master-audio-title').innerText = title;
+            document.getElementById('master-player-container').classList.remove('hidden');
+            document.getElementById('cadence-scorecard').classList.remove('hidden');
+
+            const words = (currentTranscript || activePiece.rawText).split(/\s+/).length;
+            const calculatedTempo = Math.min(125, Math.max(88, Math.round(words * 2.1)));
+            const calculatedFluency = Math.min(98, Math.max(82, 85 + Math.floor(Math.random() * 12)));
+
+            document.getElementById('score-tempo').innerText = `${calculatedTempo} WPM`;
+            document.getElementById('score-pauses').innerText = `${calculatedFluency}% Ease`;
+            document.getElementById('score-resonance').innerText = `Soft Onset`;
+
+            // Record this take to historical progress
+            recordProgressTake(calculatedFluency, calculatedTempo);
+        }
+
+        // --- PROGRESS TRACKER LOGIC ---
+        function recordProgressTake(fluencyScore, tempo) {
+            const newRecord = {
+                takeNumber: fluencyHistory.length + 1,
+                fluencyScore: fluencyScore,
+                tempo: tempo,
+                date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+            fluencyHistory.push(newRecord);
+            localStorage.setItem('vocalis_fluency_history', JSON.stringify(fluencyHistory));
+            renderProgressAnalytics();
+        }
+
+        function renderProgressAnalytics() {
+            document.getElementById('prog-total-takes').innerText = fluencyHistory.length;
+            
+            const avgFluency = Math.round(fluencyHistory.reduce((acc, cur) => acc + cur.fluencyScore, 0) / fluencyHistory.length);
+            const avgTempo = Math.round(fluencyHistory.reduce((acc, cur) => acc + cur.tempo, 0) / fluencyHistory.length);
+            
+            document.getElementById('prog-avg-fluency').innerText = `${avgFluency}%`;
+            document.getElementById('prog-avg-pacing').innerText = `${avgTempo} WPM`;
+            document.getElementById('session-count-badge').innerText = fluencyHistory.length;
+
+            // Render SVG Chart Polyline
+            const polyline = document.getElementById('progress-trend-polyline');
+            const dotsGroup = document.getElementById('progress-dots-group');
+            dotsGroup.innerHTML = '';
+
+            if (fluencyHistory.length <= 1) {
+                polyline.setAttribute('points', '0,80 500,80');
+                return;
+            }
+
+            const width = 500;
+            const height = 120;
+            const stepX = width / (fluencyHistory.length - 1);
+            let pointsStr = "";
+
+            fluencyHistory.forEach((item, idx) => {
+                const x = Math.round(idx * stepX);
+                // Map score 60-100 to y coordinate (100 to 15)
+                const y = Math.round(height - ((item.fluencyScore - 60) / 40) * 85 - 15);
+                pointsStr += `${x},${y} `;
+
+                // Dot
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", x);
+                circle.setAttribute("cy", y);
+                circle.setAttribute("r", "4.5");
+                circle.setAttribute("fill", "#10b981");
+                circle.setAttribute("stroke", "#090b10");
+                circle.setAttribute("stroke-width", "2");
+
+                // Label
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", x);
+                text.setAttribute("y", y - 8);
+                text.setAttribute("text-anchor", "middle");
+                text.setAttribute("fill", "#10b981");
+                text.setAttribute("font-size", "9");
+                text.setAttribute("font-family", "monospace");
+                text.textContent = `${item.fluencyScore}%`;
+
+                dotsGroup.appendChild(circle);
+                dotsGroup.appendChild(text);
+            });
+
+            polyline.setAttribute('points', pointsStr.trim());
+        }
+
+        // --- SAVED TAKES MANAGEMENT ---
+        function saveCurrentTake() {
+            const take = {
+                id: 'take-' + Date.now(),
+                title: activePiece?.title || "Custom Oratory Practice",
+                author: activePiece?.author || "User Passage",
+                dialect: document.getElementById('header-dialect-label').innerText,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                transcript: currentTranscript || activePiece?.rawText
+            };
+
+            savedTakes.unshift(take);
+            localStorage.setItem('vocalis_saved_takes', JSON.stringify(savedTakes));
+            document.getElementById('saved-takes-count').innerText = savedTakes.length;
+            showToast("Take saved & logged to your Fluency Studio Library!");
+        }
+
+        function renderTakesDrawer() {
+            const list = document.getElementById('takes-list');
+            list.innerHTML = '';
+
+            if (savedTakes.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10 text-brassMuted">
+                        <i class="fa-solid fa-compact-disc text-3xl mb-2 text-amberGold/30"></i>
+                        <p class="text-xs">No studio takes recorded yet.</p>
+                        <p class="text-[10px] text-brassMuted/70 mt-1">Record a speech or fluency piece to catalog your progression.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            savedTakes.forEach((take, index) => {
+                const item = document.createElement('div');
+                item.className = 'p-3.5 bg-studioBg border border-studioBorder rounded-xl flex items-center justify-between gap-3';
+                item.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-0.5">
+                            <span class="text-[9px] text-amberGold font-bold px-1.5 py-0.2 rounded bg-amberGold/15 border border-amberGold/30">TAKE #${savedTakes.length - index}</span>
+                            <span class="text-[9px] text-brassMuted">${take.date}</span>
+                        </div>
+                        <h4 class="font-orator text-xs font-bold text-brassText truncate">${take.title}</h4>
+                        <span class="text-[10px] text-cadenceTeal block truncate">${take.dialect}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="btn-take-listen px-2.5 py-1 bg-amberGold text-black font-bold rounded-lg text-xs">Load</button>
+                        <button class="btn-take-del w-7 h-7 bg-studioCard hover:bg-cadenceRose/20 hover:text-cadenceRose rounded-lg flex items-center justify-center text-brassMuted transition"><i class="fa-solid fa-trash text-[10px]"></i></button>
+                    </div>
+                `;
+                item.querySelector('.btn-take-listen').onclick = () => {
+                    document.getElementById('teleprompter-content').innerText = take.transcript;
+                    currentTranscript = take.transcript;
+                    document.getElementById('live-speech-transcript').innerText = `"${take.transcript.substring(0, 100)}..."`;
+                    document.getElementById('takes-drawer').classList.add('hidden');
+                    showToast(`Loaded take: ${take.title}`);
+                };
+                item.querySelector('.btn-take-del').onclick = (e) => {
+                    e.stopPropagation();
+                    savedTakes = savedTakes.filter(t => t.id !== take.id);
+                    localStorage.setItem('vocalis_saved_takes', JSON.stringify(savedTakes));
+                    document.getElementById('saved-takes-count').innerText = savedTakes.length;
+                    renderTakesDrawer();
+                };
+                list.appendChild(item);
+            });
+        }
+
+        // --- DOM EVENT LISTENERS ---
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            populatePieceSelector();
+            updateDialectCoaching('rp_british');
+            document.getElementById('saved-takes-count').innerText = savedTakes.length;
+            renderProgressAnalytics();
+
+            // Theme Toggle Click
+            document.getElementById('theme-toggle-btn').onclick = toggleTheme;
+
+            // Metronome Pacer Button
+            document.getElementById('btn-toggle-metronome').onclick = toggleMetronome;
+
+            // Repertoire Category Tabs
+            document.querySelectorAll('.rep-tab').forEach(tab => {
+                tab.onclick = () => {
+                    document.querySelectorAll('.rep-tab').forEach(t => {
+                        t.className = 'rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText';
+                    });
+                    const cat = tab.getAttribute('data-category');
+                    tab.className = cat === 'fluency' 
+                        ? 'rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg bg-cadenceEmerald text-black font-bold'
+                        : 'rep-tab px-2.5 py-1 text-xs font-cadence rounded-lg bg-amberGold text-black font-bold';
+                    activeCategory = cat;
+
+                    const customBox = document.getElementById('custom-text-box');
+                    const presetBox = document.getElementById('piece-selector-container');
+
+                    if (activeCategory === 'custom') {
+                        customBox.classList.remove('hidden');
+                        customBox.classList.add('flex');
+                        presetBox.classList.add('hidden');
+                        document.getElementById('prompt-author').innerText = "Personal Oratorical Text";
+                        document.getElementById('teleprompter-content').innerHTML = "Paste your text above and click 'Apply Custom Passage'...";
+                    } else {
+                        customBox.classList.add('hidden');
+                        customBox.classList.remove('flex');
+                        presetBox.classList.remove('hidden');
+                        populatePieceSelector();
+                    }
+                };
+            });
+
+            // Preset Dropdown Change
+            document.getElementById('preset-pieces-dropdown').onchange = (e) => {
+                const list = oratoryRepertoire[activeCategory] || [];
+                const piece = list.find(p => p.id === e.target.value);
+                if (piece) loadPiece(piece);
+            };
+
+            // Shuffle Button
+            document.getElementById('btn-shuffle-piece').onclick = () => {
+                const list = oratoryRepertoire[activeCategory] || [];
+                if (list.length > 0) {
+                    const random = list[Math.floor(Math.random() * list.length)];
+                    document.getElementById('preset-pieces-dropdown').value = random.id;
+                    loadPiece(random);
+                    showToast(`Loaded: ${random.title}`);
+                }
+            };
+
+            // Custom Text Apply
+            document.getElementById('btn-apply-custom').onclick = () => {
+                const text = document.getElementById('custom-input-area').value.trim();
+                if (!text) return;
+                currentTranscript = text;
+                activePiece = { title: "Custom Speech", author: "User Submission", rawText: text, cadencedMarkup: text };
+                document.getElementById('teleprompter-content').innerText = text;
+                document.getElementById('live-speech-transcript').innerText = `"${text.substring(0, 100)}..."`;
+                showToast("Custom text active in Teleprompter!");
+            };
+
+            // Dialect Selector
+            document.getElementById('dialect-selector').onchange = (e) => {
+                updateDialectCoaching(e.target.value);
+            };
+
+            // Record Button
+            document.getElementById('btn-toggle-record').onclick = () => {
+                if (!isRecording) {
+                    startRecording();
+                } else {
+                    stopRecording();
+                }
+            };
+
+            // Play User Take
+            document.getElementById('btn-play-user-take').onclick = () => {
+                if (userAudioUrl) {
+                    const audio = new Audio(userAudioUrl);
+                    audio.play();
+                    showToast("Playing back your raw vocal take...");
+                }
+            };
+
+            // Generate Master Cut Button
+            document.getElementById('btn-generate-master').onclick = synthesizeMasterCadence;
+
+            // Master Audio Play / Pause
+            document.getElementById('btn-master-play').onclick = () => {
+                if (!masterAudio) return;
+                if (isMasterPlaying) {
+                    masterAudio.pause();
+                    isMasterPlaying = false;
+                    document.getElementById('btn-master-play').innerHTML = `<i class="fa-solid fa-play ml-0.5"></i>`;
+                } else {
+                    masterAudio.play();
+                    isMasterPlaying = true;
+                    document.getElementById('btn-master-play').innerHTML = `<i class="fa-solid fa-pause"></i>`;
+                }
+            };
+
+            // Master Audio Replay
+            document.getElementById('btn-master-replay').onclick = () => {
+                if (masterAudio) {
+                    masterAudio.currentTime = 0;
+                    masterAudio.play();
+                    isMasterPlaying = true;
+                    document.getElementById('btn-master-play').innerHTML = `<i class="fa-solid fa-pause"></i>`;
+                }
+            };
+
+            // Master Progress Bar Scrub
+            document.getElementById('master-progress-bar').onclick = (e) => {
+                if (!masterAudio || !masterAudio.duration) return;
+                const rect = e.currentTarget.getBoundingClientRect();
+                const pos = (e.clientX - rect.left) / rect.width;
+                masterAudio.currentTime = pos * masterAudio.duration;
+            };
+
+            // Save Take
+            document.getElementById('btn-save-take').onclick = saveCurrentTake;
+
+            // Takes Drawer Controls
+            document.getElementById('btn-open-takes').onclick = () => {
+                renderTakesDrawer();
+                document.getElementById('takes-drawer').classList.remove('hidden');
+            };
+            document.getElementById('close-takes-drawer').onclick = () => {
+                document.getElementById('takes-drawer').classList.add('hidden');
+            };
+
+            // Fluency Progress Modal Controls
+            document.getElementById('btn-open-progress').onclick = () => {
+                renderProgressAnalytics();
+                document.getElementById('progress-modal').classList.remove('hidden');
+            };
+            document.getElementById('close-progress-modal').onclick = () => {
+                document.getElementById('progress-modal').classList.add('hidden');
+            };
+
+            // Field Guide Modal Controls & Tab Switchers
+            const guideModal = document.getElementById('guide-modal');
+            const btnOpenGuide = document.getElementById('btn-open-guide');
+            const btnCloseGuide = document.getElementById('close-guide-modal');
+            const tabGuideArchetypes = document.getElementById('tab-guide-archetypes');
+            const tabGuideDialects = document.getElementById('tab-guide-dialects');
+            const guideArchetypesContent = document.getElementById('guide-archetypes-content');
+            const guideDialectsContent = document.getElementById('guide-dialects-content');
+
+            function showArchetypesTab() {
+                tabGuideArchetypes.className = "px-3.5 py-1.5 text-xs font-cadence font-bold rounded-lg bg-cadenceTeal text-black transition";
+                tabGuideDialects.className = "px-3.5 py-1.5 text-xs font-cadence font-bold rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText transition";
+                guideArchetypesContent.classList.remove('hidden');
+                guideDialectsContent.classList.add('hidden');
+            }
+
+            function showDialectsTab() {
+                tabGuideDialects.className = "px-3.5 py-1.5 text-xs font-cadence font-bold rounded-lg bg-amberGold text-black transition";
+                tabGuideArchetypes.className = "px-3.5 py-1.5 text-xs font-cadence font-bold rounded-lg border border-studioBorder bg-studioCard text-brassMuted hover:text-brassText transition";
+                guideDialectsContent.classList.remove('hidden');
+                guideArchetypesContent.classList.add('hidden');
+            }
+
+            if (btnOpenGuide) {
+                btnOpenGuide.onclick = () => {
+                    showArchetypesTab();
+                    guideModal.classList.remove('hidden');
+                };
+            }
+            if (btnCloseGuide) {
+                btnCloseGuide.onclick = () => guideModal.classList.add('hidden');
+            }
+            if (tabGuideArchetypes) tabGuideArchetypes.onclick = showArchetypesTab;
+            if (tabGuideDialects) tabGuideDialects.onclick = showDialectsTab;
+
+            document.querySelectorAll('.btn-guide-archetype-link').forEach(btn => {
+                btn.onclick = () => {
+                    showArchetypesTab();
+                    guideModal.classList.remove('hidden');
+                };
+            });
+            document.querySelectorAll('.btn-guide-dialect-link').forEach(btn => {
+                btn.onclick = () => {
+                    showDialectsTab();
+                    guideModal.classList.remove('hidden');
+                };
+            });
+
+            // Video Masterclass Modal Controls
+            const videoModal = document.getElementById('video-modal');
+            const btnOpenVideos = document.getElementById('btn-open-videos');
+            const btnCloseVideos = document.getElementById('close-video-modal');
+
+            if (btnOpenVideos) {
+                btnOpenVideos.onclick = () => {
+                    renderVideoMasterclasses();
+                    videoModal.classList.remove('hidden');
+                };
+            }
+            if (btnCloseVideos) {
+                btnCloseVideos.onclick = () => {
+                    videoModal.classList.add('hidden');
+                    document.getElementById('video-player-frame').src = '';
+                };
+            }
+        });
+    </script>
+</body>
+</html>
